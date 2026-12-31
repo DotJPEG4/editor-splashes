@@ -18,8 +18,9 @@ static const std::vector<std::string> s_splashes = {
     "Oops, all spikes.",
     "Ctrl+Z is your best friend.",
     "Certified level editor moment.",
-    "Don't forget to verify it!",
-    "But is it possible with accurate hitboxes?"
+    "Don't forget to verify it!"
+    "But is it possible with accurate hitboxes?",
+    "I play Geometry dash       its didydash",
 };
 
 class $modify(SplashEditorPauseLayer, EditorPauseLayer) {
@@ -33,22 +34,28 @@ class $modify(SplashEditorPauseLayer, EditorPauseLayer) {
         std::uniform_int_distribution<size_t> dist(0, s_splashes.size() - 1);
         const std::string& chosenSplash = s_splashes[dist(rng)];
 
-        // Create the label using GD's gold/chat font
-        auto label = CCLabelBMFont::create(chosenSplash.c_str(), "chatFont.fnt");
+        // Create the label using GD's gold Pusab font
+        auto label = CCLabelBMFont::create(chosenSplash.c_str(), "goldFont.fnt");
         if (!label) {
             return true;
         }
 
         label->setID("editor-splash-text"_spr);
-        label->setColor({255, 255, 100}); // Yellow like Minecraft splash texts
-        label->setScale(0.65f);
+        label->setScale(0.45f);
 
-        // Try to place it right under the object-count label in the top-left corner
+        // Try to place it cleanly under the LENGTH label in the top-left corner
         if (auto infoMenu = this->getChildByID("info-menu")) {
+            if (auto lenLabel = infoMenu->getChildByID("length-label")) {
+                auto pos = lenLabel->getPosition();
+                label->setAnchorPoint({0.0f, 1.0f});
+                label->setPosition({pos.x, pos.y - 18.0f});
+                infoMenu->addChild(label);
+                return true;
+            }
             if (auto objLabel = infoMenu->getChildByID("object-count-label")) {
                 auto pos = objLabel->getPosition();
                 label->setAnchorPoint({0.0f, 1.0f});
-                label->setPosition({pos.x, pos.y - 16.0f});
+                label->setPosition({pos.x, pos.y - 42.0f});
                 infoMenu->addChild(label);
                 return true;
             }
@@ -57,7 +64,7 @@ class $modify(SplashEditorPauseLayer, EditorPauseLayer) {
         // Fallback position if node IDs aren't found
         auto winSize = CCDirector::sharedDirector()->getWinSize();
         label->setAnchorPoint({0.0f, 1.0f});
-        label->setPosition({10.0f, winSize.height - 62.0f});
+        label->setPosition({10.0f, winSize.height - 84.0f});
         this->addChild(label);
 
         return true;
