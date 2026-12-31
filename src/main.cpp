@@ -18,9 +18,11 @@ static const std::vector<std::string> s_splashes = {
     "Oops, all spikes.",
     "Ctrl+Z is your best friend.",
     "Certified level editor moment.",
-    "Don't forget to verify it!"
+    "Don't forget to verify it!",
     "But is it possible with accurate hitboxes?",
     "I play Geometry dash       its didydash",
+    "Make sure it's possible at 100% speed!",
+    "What the f**k is a Xas?!"
 };
 
 class $modify(SplashEditorPauseLayer, EditorPauseLayer) {
